@@ -16,6 +16,7 @@ grade_points = {
 
 total_points = 0
 total_units = 0
+course_records = []
 
 while True:
     try:
@@ -66,6 +67,13 @@ for semester in range(1, semesters + 1):
             print("Invalid grade. Enter A, B, C, D, E or F.")
 
         points = grade_points[grade] * units
+        course_records .append({
+            "Semester": semester,
+            "Course": course_name,
+            "Units": units,
+            "Grade": grade,
+            "Points": points
+        })
 
         semester_points += points
         semester_units += units
@@ -88,4 +96,16 @@ print("Total semesters:", semesters)
 print("Total course units:", total_units)
 print("Cumulative GPA (CGPA):", round(cgpa, 2))
 print("================================")
+print("\n========== COURSE RESULTS ==========")
+print("Semester | Course | Units | Grade | Points")
+print("------------------------------------")
+
+for record in course_records:
+    print(
+        record["Semester"], "|",
+        record["Course"], "|",
+        record["Units"], "|",
+        record["Grade"], "|",
+        record["Points"]
+    )
 print("Thank you for using the tracker!")
